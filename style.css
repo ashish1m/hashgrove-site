@@ -1,0 +1,76 @@
+:root {
+  --ink: #1d2b25;
+  --muted: #55645c;
+  --paper: #f5f7f5;
+  --line: #d6ddd8;
+  --moss: #2c6a4d;
+  --moss-soft: #e3eee7;
+  --todo-bg: #fff3bf;
+  --todo-ink: #5c4300;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6ede9;
+    --muted: #a3b2a9;
+    --paper: #121a16;
+    --line: #2b3a32;
+    --moss: #7fc29f;
+    --moss-soft: #1b2a22;
+    --todo-bg: #4a3b00;
+    --todo-ink: #ffe9a0;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+a { color: var(--moss); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid var(--moss); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+
+header.site { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: 0.01em; }
+.brand svg { width: 2rem; height: 2rem; color: var(--moss); flex: none; }
+
+nav a { margin-left: 1.25rem; color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--ink); text-decoration: underline; }
+
+h1, h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.2; font-weight: 600; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 1rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.4rem; margin: 2.5rem 0 0.5rem; }
+
+.hero { padding: 4rem 0 2.5rem; }
+.hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34rem; margin: 0; }
+
+section { padding: 0.25rem 0; }
+p { margin: 0.5rem 0 1rem; }
+ul { padding-left: 1.2rem; }
+li { margin: 0.35rem 0; }
+
+.app-card { border: 1px solid var(--line); border-left: 4px solid var(--moss); background: var(--moss-soft); padding: 1rem 1.25rem; border-radius: 4px; margin: 1rem 0; }
+.app-card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.app-card p { margin: 0.25rem 0; }
+
+main.doc { padding: 2.5rem 0 3rem; }
+main.doc h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+main.doc .meta { color: var(--muted); margin-top: 0; }
+main.doc h2 { font-size: 1.2rem; margin-top: 2rem; }
+main.doc h3 { font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
+
+mark.todo { background: var(--todo-bg); color: var(--todo-ink); padding: 0.05em 0.3em; border-radius: 3px; }
+
+footer.site { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.95rem; }
+footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
